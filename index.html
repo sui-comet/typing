@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>TYPE-CHAN - ULTIMATE COMPLETE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="start-screen" class="overlay">
+        <div class="ui-panel">
+            <h1 style="color:var(--main); font-size: 3.5em; margin: 0;">TYPE-CHAN</h1>
+            <p>美少女タイピング・アンリミテッド</p>
+            <div style="margin: 20px 0;">
+                <label style="font-size: 1.2em; color: white;">問題数：</label>
+                <select id="q-select" style="padding:10px; font-size:1.2em; border-radius:10px; background:#222; color:white; border:1px solid var(--main);">
+                    <option value="10">10問</option>
+                    <option value="30">30問</option>
+                    <option value="50">50問</option>
+                    <option value="100">100問</option>
+                </select>
+            </div>
+            <button onclick="Game.start()">GAME START</button>
+            <div class="ranking-box">
+                <h3 style="margin:0 0 10px 0; font-size: 1.1em; color: var(--main);">Ranking (Top 3)</h3>
+                <div id="rank-display"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="app">
+        <div id="timer" class="outline">TIME: 0</div>
+        <div id="q-kanji" class="kanji outline"></div>
+        <div id="q-kana" class="kana outline"></div>
+        <div id="q-romaji" class="romaji-box"></div>
+        <div id="stats" class="outline" style="margin-top:25px; color:#fff; font-size: 1.5em; font-weight: bold;">
+            SCORE: <span id="score">0</span> / MISS: <span id="miss">0</span> / Q: <span id="current-q">0</span>
+        </div>
+    </div>
+
+    <div id="result-screen" class="overlay result-layer">
+        <div class="ui-panel">
+            <h1 style="color:var(--main); margin:0; font-size: 3em;">FINISH!</h1>
+            <div style="font-size:1.2em; color:#fff; margin: 15px 0; font-style: italic;">
+                「はぁ…キミのタイピング、すごかったよ…っ」
+            </div>
+            <div id="final-score-label" style="font-size: 1.5em; color: #fff;">TOTAL SCORE</div>
+            <div class="result-score outline" id="final-score">0</div>
+            <p style="font-size:1.5em; color: #fff;">MISS COUNT: <span id="final-miss" style="color: #ff4d4d;">0</span></p>
+            <button onclick="location.reload()">BACK TO TITLE</button>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>

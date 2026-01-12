@@ -1,0 +1,75 @@
+:root { --main: #ff4081; --hit: #ffff00; --guide: #ffffff; }
+
+body { 
+    margin: 0; background: #111; display: flex; justify-content: center; align-items: center; 
+    height: 100vh; font-family: 'Helvetica Neue', Arial, sans-serif; overflow: hidden; background-size: cover; 
+    background-position: center 20%; transition: 0.5s;
+}
+
+/* 文字の縁取り */
+.outline { 
+    color: #fff;
+    text-shadow: 2px 2px 0 #000, -2px 2px 0 #000, 2px -2px 0 #000, -2px -2px 0 #000, 0 0 10px rgba(0,0,0,1);
+}
+
+/* 画面を覆う共通オーバーレイ */
+.overlay {
+    position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 100;
+}
+
+/* リザルト画面を最前面にするレイヤー */
+.result-layer { z-index: 200; background: rgba(0, 0, 0, 0.1); display: none; }
+
+.ui-panel { 
+    background: rgba(0, 0, 0, 0.85); padding: 40px; border-radius: 25px; 
+    border: 4px solid var(--main); color: white; text-align: center; width: 480px;
+    box-shadow: 0 0 50px var(--main);
+}
+
+/* ゲーム画面本体 */
+#app { 
+    background: rgba(0, 0, 0, 0.6); width: 90%; max-width: 900px; padding: 40px; 
+    border-radius: 20px; border: 4px solid var(--main); text-align: center; 
+    backdrop-filter: blur(8px); display: none; position: relative; z-index: 50;
+}
+
+#timer { font-size: 2.5em; text-align: right; margin-bottom: 10px; display: block; }
+.kanji { font-size: 2.5em; margin-bottom: 10px; font-weight: bold; word-wrap: break-word; line-height: 1.2; display: block; }
+.kana { font-size: 1.3em; color: #ddd; margin-bottom: 20px; display: block; }
+
+/* ローマ字ボックス（視認性特化） */
+.romaji-box { 
+    display: block !important;
+    font-family: 'Consolas', 'Monaco', monospace; 
+    background: rgba(0, 0, 0, 0.9) !important;
+    padding: 20px; 
+    border-radius: 12px; 
+    font-size: 2.2em;
+    text-align: left; 
+    border: 2px solid var(--main); 
+    min-height: 1.5em;
+    word-wrap: break-word; 
+    overflow-wrap: break-word; 
+    word-break: break-all; 
+    white-space: normal; 
+    line-height: 1.2;
+    color: #fff;
+}
+
+.hit { color: var(--hit) !important; text-shadow: 0 0 15px var(--hit); }
+.remaining { color: #888 !important; }
+
+#stats { 
+    margin-top: 25px; font-size: 1.8em; background: rgba(0, 0, 0, 0.6); 
+    padding: 10px 20px; border-radius: 50px; display: inline-block; border: 2px solid var(--main);
+}
+
+button { padding: 15px 40px; font-size: 1.5em; background: var(--main); color: #fff; border-radius: 50px; cursor: pointer; border: none; font-weight: bold; margin-top: 15px; }
+.flash { animation: flash 0.05s linear; }
+@keyframes flash { from { background: rgba(255, 0, 0, 0.6); } to { background: transparent; } }
+
+.ranking-box { margin-top: 20px; background: rgba(255,255,255,0.1); padding: 10px; border-radius: 10px; }
+.rank-item { display: flex; justify-content: space-between; border-bottom: 1px solid #444; padding: 5px 0; font-size: 0.9em; }
+.result-score { font-size: 5em; color: var(--hit); font-weight: bold; }
